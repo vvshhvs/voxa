@@ -3,67 +3,136 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090910">
 <title>VOXA — Speak without limits</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090910;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:30px 22px}
+body{margin:0;background:#090910;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100vh;padding:28px 23px;max-width:480px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:30px;font-weight:800;letter-spacing:5px}
+.logo{font-size:29px;font-weight:850;letter-spacing:5px}
 .logo span{color:#a879ff}
-.status{font-size:12px;color:#a99bbd}
-.hero{margin-top:75px}
-.tag{color:#ad83ff;font-size:12px;letter-spacing:3px}
-h1{font-size:43px;line-height:1.12;margin:18px 0}
+.muted{color:#9992a7}
+.tag{font-size:11px;letter-spacing:3px;color:#b58aff}
+h1{font-size:43px;line-height:1.12;margin:55px 0 16px}
 h1 span{color:#a879ff}
-.subtitle{color:#9995a8;line-height:1.6;font-size:15px}
-.card{margin-top:38px;padding:23px;border:1px solid #292238;border-radius:25px;background:linear-gradient(145deg,#191323,#101019)}
-.label{font-size:12px;color:#aaa1b8;margin-bottom:13px}
-.languages{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.language{flex:1;background:#211a30;border:1px solid #392b50;border-radius:15px;padding:16px 8px;text-align:center}
-.language strong{display:block;font-size:16px}
-.language small{display:block;color:#a99bbd;margin-top:6px}
-.arrow{color:#b58aff;font-size:22px}
-.call{width:100%;margin-top:25px;padding:19px;border:0;border-radius:17px;color:white;font-size:16px;font-weight:700;background:linear-gradient(100deg,#7440c9,#a36aff)}
-.note{text-align:center;color:#827b91;font-size:12px;margin-top:17px}
-.section{margin-top:38px}
-.section h2{font-size:17px}
-.feature{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #211d2b}
-.symbol{font-size:22px;color:#b58aff}
+p{color:#9992a7;line-height:1.6}
+.card{background:linear-gradient(145deg,#1b1427,#101019);border:1px solid #302340;border-radius:25px;padding:22px;margin-top:30px}
+.languages{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
+.lang{flex:1;text-align:center;padding:17px 5px;border-radius:15px;background:#241a33;border:1px solid #3c2a54}
+.lang strong{display:block}
+.lang small{color:#a99bbd;font-size:11px}
+.swap{background:none;border:0;color:#bd94ff;font-size:25px}
+.primary{width:100%;border:0;border-radius:16px;padding:18px;background:linear-gradient(100deg,#7542c7,#a66bff);color:white;font-weight:750;margin-top:25px}
+.features{margin-top:35px}
+.feature{padding:16px 0;border-bottom:1px solid #272130;display:flex;gap:15px;align-items:center}
+.symbol{font-size:23px;color:#b58aff}
 .feature strong{font-size:14px}
-.feature p{font-size:12px;color:#91899f;margin:5px 0 0}
-footer{text-align:center;color:#625b70;font-size:11px;margin-top:45px}
+.feature p{font-size:12px;margin:5px 0 0}
+#call{display:none;text-align:center}
+.calltop{display:flex;justify-content:space-between;align-items:center}
+.live{font-size:11px;color:#b58aff;letter-spacing:2px}
+.pulse{width:10px;height:10px;border-radius:50%;background:#9c6aff;display:inline-block;box-shadow:0 0 14px #a879ff}
+.avatar{width:145px;height:145px;border-radius:50%;margin:65px auto 25px;background:radial-gradient(circle at 35% 30%,#7751a6,#302047 55%,#15101d);border:2px solid #9865d5;display:grid;place-items:center;font-size:54px;box-shadow:0 0 55px #713db54a}
+.callname{font-size:27px;font-weight:700}
+.callstate{font-size:13px;color:#a99bbd;margin-top:9px}
+.translation{margin:38px 0 30px;padding:17px;border-radius:17px;background:#171220;border:1px solid #332442}
+.translation strong{color:#c5a2ff;font-size:13px}
+.translation p{font-size:13px;margin:9px 0 0}
+.controls{display:flex;justify-content:center;gap:19px;margin-top:34px}
+.control{width:65px;height:65px;border:1px solid #40344e;border-radius:50%;background:#211b2a;color:white;font-size:22px}
+.control.active{background:#7542c7;border-color:#a879ff}
+.end{background:#e84b60;border:0;color:white;width:72px;height:72px;border-radius:50%;font-size:26px}
+.control-label{font-size:10px;color:#aaa0b8;margin-top:9px}
+.controlwrap{display:flex;flex-direction:column;align-items:center}
+.back{border:0;background:transparent;color:#c7a4ff;padding:12px 0}
+footer{text-align:center;color:#625b70;font-size:11px;margin:45px 0 20px}
 </style>
 </head>
 <body>
+<main id="home" class="screen">
 <header>
 <div class="logo">VO<span>X</span>A</div>
-<div class="status">● VOICE EXPERIENCE</div>
+<div class="muted" style="font-size:11px">VOICE EXPERIENCE</div>
 </header>
-<main>
-<section class="hero">
-<div class="tag">A NEW WAY TO CONNECT</div>
+<div class="tag" style="margin-top:75px">A NEW WAY TO CONNECT</div>
 <h1>Speak freely.<br><span>Understand</span> deeply.</h1>
-<p class="subtitle">Two languages. One conversation.<br>Let your voice bring people closer.</p>
-</section>
+<p>Two languages. One conversation.<br>Let your voice bring people closer.</p>
 <section class="card">
-<div class="label">YOUR CONVERSATION</div>
+<div class="tag">YOUR CONVERSATION</div>
 <div class="languages">
-<div class="language"><strong>Español</strong><small>Spanish</small></div>
-<div class="arrow">⇄</div>
-<div class="language"><strong>한국어</strong><small>Korean</small></div>
+<div class="lang"><strong id="left">Español</strong><small>Spanish</small></div>
+<button class="swap" onclick="swapLanguages()">⇄</button>
+<div class="lang"><strong id="right">한국어</strong><small>Korean</small></div>
 </div>
-<button class="call" onclick="alert('VOXA: próximamente llamadas en tiempo real.')">Start a conversation →</button>
-<div class="note">Natural voice translation · Coming soon</div>
+<button class="primary" onclick="startCall()">Start a conversation →</button>
+<p style="font-size:11px;text-align:center;margin-bottom:0">Natural voice translation · VOXA</p>
 </section>
-<section class="section">
-<h2>Designed for real conversations</h2>
+<section class="features">
+<h3>Designed for real conversations</h3>
 <div class="feature"><div class="symbol">◉</div><div><strong>Natural voice</strong><p>Translation designed to sound human.</p></div></div>
-<div class="feature"><div class="symbol">⇄</div><div><strong>Two-way translation</strong><p>Both people speak their own language.</p></div></div>
-<div class="feature"><div class="symbol">◇</div><div><strong>Private conversations</strong><p>A communication experience built with privacy in mind.</p></div></div>
+<div class="feature"><div class="symbol">⇄</div><div><strong>Two-way translation</strong><p>Speak your own language.</p></div></div>
+<div class="feature"><div class="symbol">◇</div><div><strong>Privacy first</strong><p>Communication designed with privacy in mind.</p></div></div>
 </section>
-</main>
 <footer>VOXA © 2027 · SPEAK WITHOUT LIMITS</footer>
+</main>
+
+<section id="call" class="screen">
+<header class="calltop">
+<div class="logo">VO<span>X</span>A</div>
+<div class="live"><span class="pulse"></span> DEMO CALL</div>
+</header>
+<button class="back" onclick="endCall()">← Back</button>
+<div class="avatar">V</div>
+<div class="callname">VOXA Contact</div>
+<div class="callstate" id="status">Call interface preview</div>
+<div class="translation">
+<strong>⇄ ESPAÑOL ↔ 한국어</strong>
+<p>Real-time voice translation will appear here once the audio system is connected.</p>
+</div>
+<div class="controls">
+<div class="controlwrap">
+<button class="control" id="mic" onclick="toggle('mic')">♬</button>
+<div class="control-label">MICROPHONE</div>
+</div>
+<div class="controlwrap">
+<button class="end" onclick="endCall()">☎</button>
+<div class="control-label">END CALL</div>
+</div>
+<div class="controlwrap">
+<button class="control" id="speaker" onclick="toggle('speaker')">◖</button>
+<div class="control-label">SPEAKER</div>
+</div>
+</div>
+<p style="text-align:center;font-size:11px;margin-top:35px">VOXA · Speak without limits</p>
+</section>
+
+<script>
+function startCall(){
+document.getElementById('home').style.display='none';
+document.getElementById('call').style.display='block';
+window.scrollTo(0,0);
+}
+function endCall(){
+document.getElementById('call').style.display='none';
+document.getElementById('home').style.display='block';
+window.scrollTo(0,0);
+}
+function toggle(id){
+const b=document.getElementById(id);
+b.classList.toggle('active');
+document.getElementById('status').textContent=
+id==='mic'?(b.classList.contains('active')?'Microphone muted (demo)':'Call interface preview'):
+(b.classList.contains('active')?'Speaker enabled (demo)':'Call interface preview');
+}
+let swapped=false;
+function swapLanguages(){
+swapped=!swapped;
+document.getElementById('left').textContent=swapped?'한국어':'Español';
+document.getElementById('right').textContent=swapped?'Español':'한국어';
+}
+</script>
 </body>
 </html>
